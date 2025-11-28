@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>StyleCycle – AI-Powered Clothing Recycling</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Leaflet CSS - MUST LOAD BEFORE JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="logo.png" alt="StyleCycle Logo" onerror="this.style.display='none'" />
+      StyleCycle
+    </div>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#problem">Why</a>
+      <a href="#analyzer">Analyze Item</a>
+      <a href="#chatbot">Chatbot</a>
+      <a href="#ngos">NGOs & Map</a>
+      <a href="#" onclick="openModal('authModal')">Login / Sign Up</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-text">
+      <h1>StyleCycle</h1>
+      <p>AI-powered platform to recycle, donate, and upcycle your clothes responsibly.</p>
+      <button onclick="scrollToSection('analyzer')">Try the Assistant</button>
+    </div>
+    <div class="hero-image">
+      <div class="hero-card">
+        <h3>Turn Old Clothes into New Stories</h3>
+        <p>Upload an item and get smart DIY, recycling, or donation suggestions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Section -->
+  <section id="problem" class="section light">
+    <h2>Why StyleCycle?</h2>
+    <p>
+      Textile waste is growing every year, and most clothes end up in landfills instead of being reused or recycled.
+      StyleCycle helps users manage wardrobes in a sustainable, fashionable way.
+    </p>
+    <div class="features">
+      <div class="feature-card">
+        <h3>Reduce Waste</h3>
+        <p>Shift unused items from cupboards to donation, recycling, or creative upcycling.</p>
+      </div>
+      <div class="feature-card">
+        <h3>AI Sorting Assistant</h3>
+        <p>Analyze each clothing item to suggest the best action based on condition and material.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Community Impact</h3>
+        <p>Connect with nearby NGOs, recycling units, and upcycling partners.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section" id="how">
+    <h2>How It Works</h2>
+    <ol class="steps">
+      <li>Upload a picture of your clothing item.</li>
+      <li>Select the material and condition of the item.</li>
+      <li>Get recommendations: DIY ideas, recycling, or donation.</li>
+      <li>Find nearby NGOs and recycling centers on the map.</li>
+      <li>Chat with StyleBot for personalized upcycling tips.</li>
+    </ol>
+  </section>
+
+  <!-- Analyzer Section -->
+  <section id="analyzer" class="section analyzer">
+    <h2>Upload & Analyze Your Item</h2>
+    <div class="analyzer-container">
+      <div class="analyzer-inputs">
+        <label for="image-upload">Upload item image</label>
+        <input type="file" id="image-upload" accept="image/*" />
+
+        <label for="itemType">Item type</label>
+        <select id="itemType">
+          <option value="">Select type</option>
+          <option value="tshirt">T-Shirt</option>
+          <option value="shirt">Shirt</option>
+          <option value="jeans">Jeans</option>
+          <option value="jacket">Jacket</option>
+          <option value="dress">Dress</option>
+          <option value="skirt">Skirt</option>
+          <option value="sweater">Sweater</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="material">Material</label>
+        <select id="material">
+          <option value="">Select material</option>
+          <option value="cotton">Cotton</option>
+          <option value="denim">Denim</option>
+          <option value="wool">Wool</option>
+          <option value="polyester">Polyester</option>
+          <option value="mix">Mixed Fabric</option>
+        </select>
+
+        <label for="condition">Condition</label>
+        <select id="condition">
+          <option value="">Select condition</option>
+          <option value="like-new">Like New</option>
+          <option value="good">Good</option>
+          <option value="average">Average</option>
+          <option value="poor">Poor / Torn / Stained</option>
+        </select>
+
+        <button onclick="analyzeItem()">Analyze Item</button>
+      </div>
+
+      <div class="analyzer-result" id="analyzerResult">
+        <h3>Recommendations</h3>
+        <p>Upload an item and click "Analyze Item" to see suggestions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chatbot Section -->
+  <section id="chatbot" class="section chatbot-section">
+    <h2>StyleBot – Your AI Recycling Assistant</h2>
+    <p style="text-align: center; max-width: 600px; margin: 0 auto 1rem; color: #666;">
+      Powered by FREE AI - Ask me anything about upcycling, DIY projects, or recycling tips!
+    </p>
+    <div class="chatbot-widget">
+      <div class="chat-window" id="chatWindow">
+        <div class="message bot">
+          Hi! I'm StyleBot, your intelligent recycling assistant! 🤖
+          <br><br>
+          I'm powered by advanced AI and ready to help with all your clothing recycling and upcycling questions! ✨
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask me anything about clothing recycling, upcycling, or DIY projects..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NGOs Section -->
+  <section id="ngos" class="section light ngos-section">
+    <h2>Nearby NGOs & Recycling Centers</h2>
+    <div class="ngo-layout">
+      <!-- NGO List -->
+      <div class="ngo-list">
+        <div class="ngo-card" onclick="zoomToNGO(28.4660, 77.0300)">
+          <h3>Green Threads Foundation</h3>
+          <p>Sector 45, Gurugram – Accepts clothes in good condition for underprivileged families.</p>
+        </div>
+        <div class="ngo-card" onclick="zoomToNGO(28.4625, 77.0335)">
+          <h3>RecycleNow Center</h3>
+          <p>Udyog Vihar, Gurugram – Textile recycling and fabric repurposing unit.</p>
+        </div>
+        <div class="ngo-card" onclick="zoomToNGO(28.4570, 77.0410)">
+          <h3>Hope & Cloth NGO</h3>
+          <p>DLF Phase 3, Gurugram – Partners with local communities for cloth donation drives.</p>
+        </div>
+      </div>
+
+      <!-- Map Container -->
+      <div class="ngo-map">
+        <div id="map"></div>
+        <button id="find-location">📍 Show My Location & Nearby NGOs</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>StyleCycle – AI-Powered Clothing Recycling Platform | Academic Project</p>
+  </footer>
+
+  <!-- Login / Sign Up Modal -->
+  <div class="modal" id="authModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('authModal')">&times;</span>
+      <h2>Login / Sign Up</h2>
+      <div id="auth-forms">
+        <input type="email" id="login-email" placeholder="Email" />
+        <input type="password" id="login-password" placeholder="Password" />
+        <button id="login-btn">Login</button>
+        <button id="signup-btn">Sign Up</button>
+        <div id="auth-error"></div>
+      </div>
+      <div id="user-info" style="display: none;">
+        <p>Welcome back! <span id="user-email"></span></p>
+        <button id="logout-btn">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gemini API Key Modal -->
+  <div class="modal" id="geminiKeyModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('geminiKeyModal')">&times;</span>
+      <h2>🤖 Configure FREE AI Chatbot</h2>
+      <p style="color: #666; margin-bottom: 1rem;">
+        Get a <strong>100% FREE</strong> Google Gemini API key for advanced AI conversations!
+      </p>
+      
+      <div class="api-key-status" id="geminiKeyStatus" style="background: #f9fafb; padding: 15px; border-radius: 10px; margin: 15px 0; text-align: center;">
+        <p>Status: <span id="geminiStatusText" style="color: #ff5252;">Using Basic Mode</span></p>
+      </div>
+
+      <div style="background: #e8f5e9; padding: 15px; border-radius: 10px; margin: 15px 0;">
+        <h3 style="font-size: 1.1rem; margin-bottom: 10px; color: #2e7d32;">✨ Why upgrade to Gemini AI?</h3>
+        <ul style="margin-left: 20px; line-height: 1.8; color: #555;">
+          <li>🎯 <strong>Context-aware responses</strong> to specific questions</li>
+          <li>🎨 <strong>Creative project ideas</strong> tailored to your items</li>
+          <li>📝 <strong>Step-by-step tutorials</strong> for DIY projects</li>
+          <li>🔄 <strong>Natural conversations</strong> that remember context</li>
+          <li>💚 <strong>100% FREE forever</strong> (generous quota)</li>
+        </ul>
+      </div>
+
+      <div style="background: #f0f9ff; padding: 15px; border-radius: 10px; margin: 15px 0;">
+        <h3 style="font-size: 1.1rem; margin-bottom: 10px;">🔑 How to get your FREE API key:</h3>
+        <ol style="margin-left: 20px; line-height: 1.8;">
+          <li>Visit <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: #1e4d3b; font-weight: bold;">Google AI Studio</a></li>
+          <li>Sign in with your Google account</li>
+          <li>Click "Get API Key" or "Create API Key"</li>
+          <li>Copy your key (starts with "AIza...")</li>
+          <li>Paste it below and enjoy advanced AI!</li>
+        </ol>
+      </div>
+
+      <input type="password" id="gemini-key-input" placeholder="Enter your Google Gemini API Key (AIza...)" 
+             style="width: 100%; padding: 0.9rem; margin: 0.8rem 0; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 1rem;" />
+      
+      <button onclick="saveGeminiKey()" style="width: 100%; padding: 1rem; margin: 0.5rem 0; background: linear-gradient(135deg, #1e4d3b 0%, #ffc1a1 100%); color: white; border: none; border-radius: 50px; font-size: 1.1rem; cursor: pointer;">
+        💾 Activate Advanced AI
+      </button>
+      
+      <button onclick="clearGeminiKey()" style="width: 100%; padding: 1rem; margin: 0.5rem 0; background: white; color: #ff5252; border: 2px solid #ff5252; border-radius: 50px; font-size: 1rem; cursor: pointer;">
+        🗑️ Use Basic Mode
+      </button>
+
+      <p style="font-size: 0.85rem; color: #999; margin-top: 15px; text-align: center;">
+        Your API key is stored locally in your browser. 100% secure & private.
+      </p>
+    </div>
+  </div>
+
+  <!-- Leaflet JS - MUST LOAD BEFORE YOUR SCRIPT -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+          crossorigin=""></script>
+
+  <!-- Your JS - LOADS LAST -->
+  <script src="script.js"></script>
+</body>
+</html>
